@@ -1,0 +1,22 @@
+<div class="register-wrapper">
+    <div class="register-card">
+        <h4>User Profile</h4>
+        <div class="icon">
+            <img src="https://shorturl.at/1YhKM" alt="profile" srcset="" height="100px" width="100px">
+        </div>
+        <div class="user-details" *ngIf="user;else loading">
+            <p><strong>ID : </strong>{{user.id}}</p>
+            <p><strong>Name : </strong>{{user.username}}</p>
+            <p><strong>Position : </strong>{{user.position}}</p>
+            <p><strong>Department : </strong>{{user.department}}</p>
+            <p><strong>Phone Number : </strong>{{user.phoneNumber}}</p>
+        </div>
+        <ng-template #loading>
+            <p>loading user profile</p>
+        </ng-template>
+        <div class="button-group">
+            <button class="btn-back" (click)="kanban()">Back to Kanban Board</button>
+            <button class="btn-logout" (click)="logout()">Logout</button>
+        </div>
+    </div>
+</div>

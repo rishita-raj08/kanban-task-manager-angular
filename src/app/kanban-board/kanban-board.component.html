@@ -1,0 +1,27 @@
+<header>
+    <nav>
+        
+        <button (click)="goToUserProfile()">
+            <div class="icon">
+                <img src="https://shorturl.at/1YhKM" alt="profile" srcset="" height="60px" width="60px" > 
+            </div>
+        </button>
+        <button (click)="goToEmpDetails()" style="float: right; padding: 10px; background-color: rgb(255, 166, 0); color: rgb(102, 2, 2);">Employee Details</button> 
+        <button (click)="onAddTask()" style="float: right; padding: 10px; background-color: rgb(0, 81, 255); color: rgb(255, 255, 255); margin-right: 20px;" *ngIf="admin()" >Add Task</button>
+       
+    </nav>
+</header>
+
+<main cdkDropListGroup>
+
+    <div class="task-cont" *ngFor="let stage of stages" cdkDropList [cdkDropListData]="getTasksForStage(stage)" (cdkDropListDropped)="drop($event,stage)">
+
+        <h2>{{stage}} ({{getTasksForStage(stage).length}}) </h2>
+
+        <div class="task-div" *ngFor="let item of getTasksForStage(stage)" cdkDrag [cdkDragData]="item">
+            <div class="example-placeholder" *cdkDragPlaceholder></div>
+            <app-task-card [task]="item" (taskDeleted)="onTaskDeleted($event)"></app-task-card>
+
+        </div>
+    </div>
+</main>

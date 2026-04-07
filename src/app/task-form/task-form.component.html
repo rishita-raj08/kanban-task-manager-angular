@@ -1,0 +1,51 @@
+    <div class="register-wrapper">
+        <div class="register-card">
+            <h2>{{isEditing?'Edit Task':'Add Task'}}</h2>
+            <p class="subtitle">Please fill in the details</p>
+
+            <form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
+
+                <div class="error-message" *ngIf="errorMessage">
+                    {{errorMessage}}
+                </div>
+         
+                <div class="form-group">
+                    <label for="title">Tas title</label>
+                    <input type="text" name="title" id="title" required formControlName="title">
+                    <small class="error" *ngIf="taskForm.get('title')?.errors?.['required'] && taskForm.get('title').touched">Title is required </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description:</label>
+                    <textarea type="text" name="description" id="description"  required formControlName="description" cols="30" rows="4" ></textarea>
+                    <small class="error" *ngIf="taskForm.get('description')?.errors?.['required'] && taskForm.get('description').touched">Description is required </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="deadline">Deadline</label>
+                    <input type="date" name="deadline" id="deadline"  required formControlName="deadline" >
+                    <small class="error" *ngIf="taskForm.get('deadline')?.errors?.['required'] && taskForm.get('deadline').touched">Deadline is required </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status :</label>
+                    <select name="status" id="status" required formControlName="status" >
+                    <option value="" disabled selected>Select Role</option>
+                    <option value="To Do">To Do</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Done">Done</option>
+                    </select>
+                    <small class="error" *ngIf="taskForm.get('status')?.errors?.['required'] && taskForm.get('status').touched">Role is required </small>
+                </div>
+            
+                <button type="submit" [disabled]="taskForm.invalid || isLoading" >
+                    <span *ngIf="!isLoading">{{isEditing?'Update Task':'Add Task'}}</span>
+                    
+                    <span *ngIf="isLoading" class="spinner-container">
+                        <span class="spinner"></span>
+                        <span>{{isEditing?'Updating Task...':'Adding Task...'}}</span>
+                    </span> 
+                </button>
+            </form>
+        </div>
+    </div>

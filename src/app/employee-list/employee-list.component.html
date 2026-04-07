@@ -1,0 +1,54 @@
+<h2>Employee List</h2>
+
+<div class="container">
+    <div class="buttons">
+        <button class="filter-btn" (click)="filterEmployee()">Filter</button>
+        <button class="kanban" routerLink="/kanban" >Go to Kanban Board</button>
+    </div>
+    <div *ngIf="isLoading" class="loading">
+        Loading...
+    </div>
+    <div class="error" *ngIf="!isLoading && errorMsg">
+        {{errorMsg}}
+    </div>
+    <div *ngIf="!isLoading && !errorMsg">
+        <table class="employee-table">
+            <thead>
+                <tr *ngIf="filter">
+                    <td></td>
+                    <td><input placeholder="Filter by Full Name" type="text" [(ngModel)]="name"
+                            (input)="Input()"></td>
+                    <td><input placeholder="Filter by Position" type="text" [(ngModel)]="position"
+                            (ngModelChange)="Input()"></td>
+                    <td><input placeholder="Filter by Department" type="text" [(ngModel)]="dept"
+                            (ngModelChange)="Input()"></td>
+                    <td><input placeholder="Filter by Phone Number" type="text" [(ngModel)]="phn"
+                            (ngModelChange)="Input()"></td>
+                </tr>
+                <tr>
+                    <th>ID</th>
+                    <th>Full Name</th>
+                    <th>Position</th>
+                    <th>Department</th>
+                    <th>Phone Number</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let user of users">
+                    <td>{{user.id}}</td>
+                    <td>{{user.fullName}}</td>
+                    <td>{{user.position}}</td>
+                    <td>{{user.department}}</td>
+                    <td>{{user.phoneNumber}}</td>
+                    <td class="btn" >
+                        <button class="view" routerLink="/employee-detail/{{user.id}}">View</button>
+                        
+                        <button class="edit" routerLink="/employee-form/{{user.id}}" *ngIf="admin()">Edit</button>
+                        <button class="delete" *ngIf="admin()" (click)="deleteUser(user.id)" >Delete</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

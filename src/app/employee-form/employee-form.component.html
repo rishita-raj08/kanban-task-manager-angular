@@ -1,0 +1,55 @@
+<div class="register-wrapper">
+  <div class="register-card" *ngIf="user;else loadingTemplate" >
+      <h2>Edit User</h2>
+
+
+      <form #userForm="ngForm" (ngSubmit)="onSubmit()">
+
+           <div class="form-group">
+              <label for="fullName">Full Name :</label>
+              <input type="text" name="fullName" id="fullName" [(ngModel)]="user.fullName" required #full="ngModel">
+              <small class="error" *ngIf="full.invalid && full.touched">Full Name is required </small>
+          </div>
+
+          <div class="form-group">
+              <label for="position">Position :</label>
+              <input type="text" name="position" id="position" [(ngModel)]="user.position" required #pos="ngModel">
+              <small class="error" *ngIf="pos.invalid && pos.touched">Position is required </small>
+          </div>
+
+          
+          <div class="form-group">
+              <label for="department">Department:</label>
+              <input type="text" name="department" id="department" [(ngModel)]="user.department" required #dept="ngModel">
+              <small class="error" *ngIf="dept.invalid && dept.touched">Department is required </small>
+          </div>
+
+          
+          <div class="form-group">
+              <label for="phoneNumber">Phone Number :</label>
+              <input type="text" name="phoneNumber" id="phoneNumber" [(ngModel)]="user.phoneNumber" required #phone="ngModel">
+              <small class="error" *ngIf="phone.invalid && phone.touched">Phone Number is required </small>
+          </div>
+
+
+          <button type="submit" [disabled]="userForm.invalid || isLoading" >
+              <span *ngIf="!isLoading">Update User</span>
+
+              <span *ngIf="isLoading" class="spinner-container">
+                  <span class="spinner"></span>
+                  <span>Registering...</span>
+              </span>
+
+          </button>
+
+      </form>
+  </div>
+</div>
+
+
+<ng-template #loadingTemplate>
+  <div class="spinner-container">
+      <span class="spinner"></span>
+      <p>Loading User Data....</p>
+  </div>
+</ng-template>

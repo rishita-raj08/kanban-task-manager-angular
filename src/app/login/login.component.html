@@ -1,0 +1,39 @@
+<div class="register-wrapper">
+    <div class="register-card">
+        <h2>Login</h2>
+        <p class="subtitle">Login with your details</p>
+
+        <div class="error-message" *ngIf="errorMessage">
+            {{errorMessage}}
+        </div>
+
+        <form #loginForm="ngForm" (ngSubmit)="login()">
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" name="username" id="username" [(ngModel)]="username" required #user="ngModel">
+                <small class="error" *ngIf="user.invalid && user.touched">Username is required </small>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" name="password" id="password" [(ngModel)]="password" required #pass="ngModel">
+                <small class="error" *ngIf="pass.invalid && pass.touched">Password is required </small>
+            </div>
+
+
+            <button type="submit" [disabled]="loginForm.invalid || isLoading" >
+                <span *ngIf="!isLoading">Login</span>
+
+                <span *ngIf="isLoading" class="spinner-container">
+                    <span class="spinner"></span>
+                    <span>Logging in...</span>
+                </span>
+            </button>
+
+            <p class="login-link">Don't have an account?
+                <a (click)="goToRegister()" >Register</a>
+            </p>
+        </form>
+    </div>
+</div>

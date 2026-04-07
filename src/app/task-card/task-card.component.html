@@ -1,0 +1,26 @@
+<div class="container">
+    <div class="task-card">
+        <h2 class="task title">{{task.title}}</h2>
+        <p class="task-description">{{task.description}}</p>
+
+        <p class="task-deadline">
+            <strong>Deadline:</strong>{{task.deadline|date:'medium'}}
+        </p>
+        <div class="button-group">
+            <button class="btn btn-edit" (click)="editTask(task.id)" >Edit</button>
+            <button class="btn btn-delete" (click)="openDeleteModal(task.id)" *ngIf="role==='admin'" >Delete</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" *ngIf="showModal">
+    <div class="modal-content">
+        <h3>Confirm Delete</h3>
+        <p>Are you sure you want to delete this task? This action will delete the task permanently</p>
+        <div class="modal-buttons">
+            <button class="btn btn-secondary" (click)="closeModal()" >Cancel</button>
+            <button class="btn btn-delete" (click)="confirmDelete()" >Delete</button>
+        </div>
+    </div>  
+
+</div>

@@ -1,0 +1,197 @@
+{
+  "tasks": [
+    {
+      "title": "Update Documentation",
+      "description": "Revise the project documentation to include recent changes.",
+      "deadline": "2024-08-21",
+      "status": "To Do",
+      "id": 1
+    },
+    {
+      "title": "Fix Login Buggggg",
+      "description": "Resolve the issue with the login functionality that prevents users from logging in.",
+      "deadline": "2024-08-20",
+      "status": "Done",
+      "id": 2
+    },
+    {
+      "title": "Implement User Profiles",
+      "description": "Develop the user profile feature to allow users to edit their information.",
+      "deadline": "2024-09-01",
+      "status": "In Progress",
+      "id": 3
+    },
+    {
+      "title": "Design Dashboard Layout",
+      "description": "Create the layout design for the new dashboard interface.",
+      "deadline": "2024-08-25",
+      "status": "Done",
+      "id": 4
+    },
+    {
+      "title": "Setup CI/CD Pipeline",
+      "description": "Configure continuous integration and deployment pipelines for the project.",
+      "deadline": "2024-08-30",
+      "status": "To Do",
+      "id": 5
+    },
+    {
+      "title": "Refactor API Endpoints",
+      "description": "Optimize and refactor existing API endpoints for better performance.",
+      "deadline": "2024-08-12",
+      "status": "To Do",
+      "id": 6
+    },
+    {
+      "title": "Create Unit Tests for machine",
+      "description": "Write unit tests for the newly implemented features.",
+      "deadline": "2024-08-18T00:00:00.000Z",
+      "status": "In Progress",
+      "id": 7
+    },
+    {
+      "title": "Review Security Protocols",
+      "description": "Conduct a security review to ensure protocols are up to date.",
+      "deadline": "2024-08-22",
+      "status": "Done",
+      "id": 8
+    },
+    {
+      "title": "Optimize Database Queriessssssssssss",
+      "description": "Improve the efficiency of database queries to speed up data retrieval.",
+      "deadline": "2024-08-28T00:00:00.000Z",
+      "status": "In Progress",
+      "id": 9
+    },
+    {
+      "title": "",
+      "description": "",
+      "status": "",
+      "id": 10
+    },
+    {
+      "title": "",
+      "description": "",
+      "status": "",
+      "id": 11
+    },
+    {
+      "title": "",
+      "description": "",
+      "status": "",
+      "id": 12
+    }
+  ],
+  "users": [
+    {
+      "username": "user1234",
+      "password": "user@1234",
+      "role": "user",
+      "fullName": "User 1234",
+      "position": "Really dont know",
+      "department": "Testing",
+      "phoneNumber": "1234567890",
+      "id": 4
+    },
+    {
+      "username": "jdoe",
+      "password": "jdoe1234",
+      "role": "user",
+      "fullName": "John Doee",
+      "position": "Software Engineer",
+      "department": "Development",
+      "phoneNumber": "5551234567",
+      "id": 1
+    },
+    {
+      "username": "asmith",
+      "password": "asmith2024",
+      "role": "admin",
+      "fullName": "Alice Smith",
+      "position": "Project Manager",
+      "department": "Management",
+      "phoneNumber": "5559876543",
+      "id": 2
+    },
+    {
+      "username": "mjones",
+      "password": "mjones2024",
+      "role": "user",
+      "fullName": "Michael Jones",
+      "position": "UX Designer",
+      "department": "Design",
+      "phoneNumber": "5553456789",
+      "id": 15
+    },
+    {
+      "username": "bclark",
+      "password": "bclark123",
+      "role": "user",
+      "fullName": "Brenda Clark",
+      "position": "QA Analyst",
+      "department": "Quality Assurance",
+      "phoneNumber": "5552345678",
+      "id": 5
+    },
+    {
+      "username": "dwhite",
+      "password": "dwhite2024",
+      "role": "admin",
+      "fullName": "David White",
+      "position": "DevOps Engineer",
+      "department": "Infrastructure",
+      "phoneNumber": "5558765432",
+      "id": 6
+    },
+    {
+      "username": "ltaylor",
+      "password": "ltaylor567",
+      "role": "user",
+      "fullName": "Laura Taylor",
+      "position": "Marketing Specialist",
+      "department": "Marketing",
+      "phoneNumber": "5554567890",
+      "id": 7
+    },
+    {
+      "username": "jrichards",
+      "password": "jrichards123",
+      "role": "user",
+      "fullName": "James Richards",
+      "position": "Business Analyst",
+      "department": "Business",
+      "phoneNumber": "5556543210",
+      "id": 8
+    },
+    {
+      "username": "mkelley",
+      "password": "mkelley2024",
+      "role": "admin",
+      "fullName": "Megan Kelley",
+      "position": "Data Scientist",
+      "department": "Data",
+      "phoneNumber": "5557890123",
+      "id": 9
+    },
+    {
+      "username": "ccarter",
+      "password": "ccarter789",
+      "role": "user",
+      "fullName": "Chris Carter",
+      "position": "Network Engineer",
+      "department": "Networking",
+      "phoneNumber": "5550123456",
+      "id": 10
+    },
+    {
+      "fullName": "Rishita",
+      "username": "rishi",
+      "password": "12345",
+      "role": "admin",
+      "position": "hjk",
+      "department": "jkl",
+      "phoneNumber": 9988776655,
+      "id": 16
+    }
+  ]
+}
