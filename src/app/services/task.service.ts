@@ -7,7 +7,7 @@ import { Task } from '../models/task.model';
 })
 export class TaskService {
 
-  public apiUrl = "http://localhost:3000/tasks"
+  public apiUrl = "https://kanban-backendd.onrender.com/tasks"
 
   constructor(private http:HttpClient) { }
 

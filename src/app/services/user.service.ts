@@ -8,7 +8,7 @@ import { Observable, map } from 'rxjs';
 })
 export class UserService {
 
-  public apiUrl = "http://localhost:3000/users"
+  public apiUrl = "https://kanban-backendd.onrender.com/users"
 
   constructor(private http:HttpClient) { }
 
